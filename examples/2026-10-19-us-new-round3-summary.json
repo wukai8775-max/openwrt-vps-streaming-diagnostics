@@ -648,6 +648,6 @@
     "network_identifiers": "Replaced by role labels; no actual SSID or node endpoint published.",
     "private_evidence_filenames": "Omitted; originals retained privately.",
     "scope": "Historical measurement snapshot; not live device state.",
-    "report": "docs/us-new-2026-10-19/round3-bottlenecks.md"
+    "report": "docs/archive/us-new-2026-10-19/round3-bottlenecks.md"
   }
 }
