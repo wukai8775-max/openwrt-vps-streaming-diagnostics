@@ -1,3 +1,5 @@
+![OpenWrt × VPS Livestreaming Network Playbook](assets/banner-en.png)
+
 # OpenWrt × VPS Livestreaming Network Playbook: Setup, Acceptance & Ops
 
 > Battle-tested zero-to-one training guide, L0–L4 livestream acceptance checklist, safe rollback runbooks, and offline-first diagnostic tools.
