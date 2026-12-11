@@ -6,6 +6,7 @@
 |---|---|
 | 理解概念 | [四段链路、手机 VPN 与路由器、八个常用词](concepts/README.md) |
 | 跟着练习 | [三关教材与每关通过条件](tutorials/README.md) |
+| 让 AI 看图、排障或审交接单 | [按任务选择启动词](ai/README.md) · [共用规则](../AGENTS.md) |
 | 做一次变更或排障 | [新增、换 IP、换机、查故障](runbooks/README.md) · [测量与监控证据](runbooks/tool-evidence.md) |
 | 查当时发生过什么 | [按症状找案例](archive/README.md) · [按日期查历史记录](archive/latest-progress.md) |
 
