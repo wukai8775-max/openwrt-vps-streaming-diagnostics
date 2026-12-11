@@ -53,7 +53,7 @@ label{display:block;margin:14px 0 6px;font-weight:600;font-size:13.5px}input,tex
 <div id="aliasTools"><label for="alias">线路代号</label><button id="rename" hidden>更正代号</button><button id="fresh">新建线路</button></div><input id="alias" autocomplete="off" maxlength="40" placeholder="例如 线路 A">
 <label for="notes">证据、下一步和负责人</label><textarea rows="4" id="notes" autocomplete="off" maxlength="1400" placeholder="记录时间、已测组、未测组、并发和时长、是否回退。请勿填写地址、密码或真实网络名称。"></textarea>
 <button type="button" id="save">导出交接单 ↓</button>
-<div class="output"><small>只导出当前记录。手机浏览器可能不弹离开提醒，请确认文件已保存。</small></div>
+<div class="output"><small>只导出当前记录。本地标签页会尝试暂存未导出内容。关闭前请确认文件已保存。</small></div>
 <p id="unsaved" role="status"></p>
 </aside>
 </div>
@@ -118,8 +118,35 @@ function warnBeforeLeaving(event){
  event.preventDefault();
  event.returnValue=true;
 }
+// A mobile browser may skip beforeunload. Only keep unsaved records within
+// this local tab. Never cache handoffs on a remotely hosted page.
+const localPage=location.protocol==='file:'||['localhost','127.0.0.1','[::1]'].includes(location.hostname);
+const draftKey='vps-checklist-v1:'+location.pathname;
+function restoreDrafts(){
+ if(!localPage)return;
+ try{
+  const saved=JSON.parse(sessionStorage.getItem(draftKey));
+  if(!saved||!Array.isArray(saved.records))return;
+  for(const [key,d] of saved.records){
+   if(!/^[0-3]-[01]$/.test(key)||typeof d.alias!=='string'||d.alias.length>40||
+      typeof d.notes!=='string'||d.notes.length>1400||!Array.isArray(d.items)||
+      d.items.length!==(key.endsWith('-0')?7:6)||!d.items.every(x=>['ok','bad','todo'].includes(x)))continue;
+   states.set(key,{items:d.items,alias:d.alias,notes:d.notes,saved:null});
+  }
+  const key=states.has(saved.active)?saved.active:states.keys().next().value;
+  if(key)[task,goal]=key.split('-').map(Number);
+ }catch{/* Storage may be unavailable. The leave warning still works. */}
+}
 function trackChanges(){
  const dirty=[...states].filter(([,d])=>signature(d)!==d.saved);
+ if(localPage){
+  try{
+   if(dirty.length){
+    const records=dirty.map(([key,{items,alias,notes}])=>[key,{items,alias,notes}]);
+    sessionStorage.setItem(draftKey,JSON.stringify({active:task+'-'+goal,records}));
+   }else sessionStorage.removeItem(draftKey);
+  }catch{/* Private browsing or storage limits may prevent recovery. */}
+ }
  if(dirty.length)window.addEventListener('beforeunload',warnBeforeLeaving);
  else window.removeEventListener('beforeunload',warnBeforeLeaving);
  $('unsaved').textContent=dirty.length?'尚未导出 · '+dirty.map(([key])=>{
@@ -201,6 +228,7 @@ $('save').onclick=()=>{
  d.saved=signature(d);trackChanges();
  setTimeout(()=>URL.revokeObjectURL(url),30000);
 };
+restoreDrafts();
 draw();
 </script>
 </body></html>
