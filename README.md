@@ -1,12 +1,16 @@
 ![OpenWrt × VPS 直播网络实战体系](assets/banner.png)
 
+![从左到右依次为 LuCI 脱敏红框图解、离线验收表示例（L2 性能通过，待 L3 真机试播）和六套 AI 启动词速查表](assets/workflow-preview.png)
+
+[看 LuCI 红框图解](docs/tutorials/02-router.md#只让这一台走新节点) · [获取离线 HTML 验收表](tools/vps-checklist.html) · [复制 AI 启动词](docs/ai/README.md)
+
 # OpenWrt × VPS 直播网络实战体系：从 0 搭建、并发验收到标准化运维
 
 > 一套经多国业务实战打磨的零基础三关教材、L0–L4 直播验收标准、防断网回滚规范与开源诊断工具箱。
 
 **第一次接手线路？先读[第 0 章 · 大白话原理与名词表](docs/concepts/README.md)。** 用五分钟看懂从手机到直播平台的四项检查，分清手机 VPN、路由器分流和 VPS 各自做什么。
 
-[新手三关](docs/tutorials/README.md) · [按任务查手册](docs/runbooks/README.md) · [离线检查表](tools/vps-checklist.html) · [English](README.en.md)
+[新手三关](docs/tutorials/README.md) · [按任务查手册](docs/runbooks/README.md) · [English](README.en.md)
 
 ## 搭建与验收流程
 
