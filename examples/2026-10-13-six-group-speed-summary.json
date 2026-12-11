@@ -1487,7 +1487,7 @@
     "previous_us_clients_briefly_disconnected_during_prior_configuration_reload": 5,
     "previous_us_clients_reconnected": 5,
     "zero_interruption_claim": false,
-    "reference": "../docs/segmented-au-acceptance.md"
+    "reference": "../docs/archive/segmented-au-acceptance.md"
   },
   "cleanup": {
     "management_network_restored": true,

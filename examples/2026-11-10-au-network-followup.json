@@ -2,7 +2,7 @@
   "schema_version": 1,
   "snapshot_date": "2026-11-10",
   "timezone": "Asia/Shanghai",
-  "report": "docs/au-network-followup-2026-11-10.md",
+  "report": "docs/archive/au-network-followup-2026-11-10.md",
   "role": "AU-main",
   "capacity": {
     "previous_plan_ram_mb": 512,

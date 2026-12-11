@@ -996,8 +996,8 @@
   ],
   "next_agent": {
     "read_latest_main_commit_first": true,
-    "report": "docs/au-group-12-followup-2026-10-21.md",
-    "prompt": "docs/au-agent-prompt.md",
+    "report": "docs/archive/au-group-12-followup-2026-10-21.md",
+    "prompt": "docs/archive/au-agent-prompt.md",
     "do_not_erase_prior_failures": true,
     "do_not_repeat_unbounded_full_ss_to_tmpfs": true,
     "future_router_diagnostics_log_budget_bytes": 524288,

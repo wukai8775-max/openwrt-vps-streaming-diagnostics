@@ -171,12 +171,12 @@
     "Stable end-to-end 200Mbps capacity"
   ],
   "public_materials": {
-    "handoff": "docs/us-new-2026-10-19/index.md",
-    "onboarding": "docs/us-new-2026-10-19/onboarding.md",
-    "round1": "docs/us-new-2026-10-19/round1-throughput.md",
-    "round2": "docs/us-new-2026-10-19/round2-autotune.md",
-    "round3": "docs/us-new-2026-10-19/round3-bottlenecks.md",
-    "round3_server_evidence": "docs/us-new-2026-10-19/round3-server-findings.md",
+    "handoff": "docs/archive/us-new-2026-10-19/index.md",
+    "onboarding": "docs/archive/us-new-2026-10-19/onboarding.md",
+    "round1": "docs/archive/us-new-2026-10-19/round1-throughput.md",
+    "round2": "docs/archive/us-new-2026-10-19/round2-autotune.md",
+    "round3": "docs/archive/us-new-2026-10-19/round3-bottlenecks.md",
+    "round3_server_evidence": "docs/archive/us-new-2026-10-19/round3-server-findings.md",
     "onboarding_summary": "examples/2026-10-19-us-new-onboarding-summary.json",
     "round1_summary": "examples/2026-10-19-us-new-round1-summary.json",
     "round2_summary": "examples/2026-10-19-us-new-round2-summary.json",

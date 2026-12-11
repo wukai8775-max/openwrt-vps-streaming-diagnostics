@@ -1,6 +1,6 @@
 # 贡献与复现
 
-欢迎提交可复现的故障、工具修复和脱敏案例。先阅读 [公开边界](SECURITY.md)，再使用 [故障报告表单](https://github.com/wukai8775-max/openwrt-vps-streaming-diagnostics/issues/new?template=diagnostic-report.yml)；分享仓库可参考 [分享材料](docs/share-kit.md)。
+欢迎提交可复现的故障、工具修复和脱敏案例。先阅读 [公开边界](SECURITY.md)，再使用 [故障报告表单](https://github.com/wukai8775-max/openwrt-vps-streaming-diagnostics/issues/new?template=diagnostic-report.yml)；分享仓库可参考 [分享材料](docs/archive/share-kit.md)。
 
 先给出症状、测试方向、目标对象大小、成功/尝试及失败/尝试分母、超时和真实业务表现。将“观察到的结果”“机制假设”“已验证的原因”分别写清楚。相同名称的配置不代表相同连接实际使用它；有必要时附脱敏后的活动发送 socket 指标，并保留采集方向和时间窗口。
 

@@ -8,7 +8,7 @@
     "end": "2026-11-06",
     "not_continuous_monitoring": true
   },
-  "report": "docs/network-followup-2026-11-06.md",
+  "report": "docs/archive/network-followup-2026-11-06.md",
   "roles": [
     "AU-main",
     "AU-group-2_to_15",

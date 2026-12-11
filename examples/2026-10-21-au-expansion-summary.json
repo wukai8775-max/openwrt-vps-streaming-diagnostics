@@ -1241,9 +1241,9 @@
     "read_first": [
       "README.md",
       "SECURITY.md",
-      "docs/latest-progress.md",
-      "docs/au-expansion-2026-10-21.md",
-      "docs/au-agent-prompt.md"
+      "docs/archive/latest-progress.md",
+      "docs/archive/au-expansion-2026-10-21.md",
+      "docs/archive/au-agent-prompt.md"
     ],
     "record_latest_main_commit_and_measurement_window": true,
     "do_not_repeat_without_new_evidence": [

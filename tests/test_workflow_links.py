@@ -62,6 +62,16 @@ class WorkflowLinksTest(unittest.TestCase):
                             dest = dest / "README.md"
                         self.assertIn(fragment, fragments.get(dest, set()), "missing heading")
 
+    def test_example_report_paths(self):
+        """Older reports reference docs from the repo root or from examples/."""
+        for file in sorted((ROOT / "examples").glob("*.json")):
+            data = file.read_text(encoding="utf-8")
+            for ref in re.findall(r'"((?:\.\./)?docs/[^"]+\.md)"', data):
+                with self.subTest(example=file.name, document=ref):
+                    base = file.parent if ref.startswith("../") else ROOT
+                    path = (base / ref).resolve()
+                    self.assertTrue(path.is_relative_to(ROOT / "docs") and path.is_file())
+
     def test_fenced_examples_and_repeated_headings(self):
         lines = list(prose("## 原机换 IP\n````md\n```\n[skip](missing.md)\n````\n"
                            "~~~\n# ignored\n~~~\n## 原机换 IP\n[again](#原机换-ip-1)"))

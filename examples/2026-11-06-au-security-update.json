@@ -5,7 +5,7 @@
   "timezone": "Asia/Shanghai",
   "read_base_commit": "e430af627640233a5dff08e197e6992e8ad5afce",
   "role": "AU-main_and_shared_AU_groups",
-  "report": "docs/au-security-update-2026-11-06.md",
+  "report": "docs/archive/au-security-update-2026-11-06.md",
   "user_authorized_identity_verification_and_security_update_preparation": true,
   "must_protect_existing_livestreams": true,
   "status": "preparation_validated_awaiting_post_livestream_cutover",
