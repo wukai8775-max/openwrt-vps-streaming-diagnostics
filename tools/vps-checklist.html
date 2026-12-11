@@ -1,0 +1,206 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'unsafe-inline'; style-src 'unsafe-inline'; connect-src 'none'; form-action 'none'; base-uri 'none'">
+<title>VPS 线路交接单 · 本地填写</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#f3f5f4;color:#172b34;font:15px/1.6 -apple-system,BlinkMacSystemFont,"PingFang SC","Microsoft YaHei",sans-serif}
+main{max-width:1130px;margin:auto;padding:26px 34px 36px}
+header,.line,.tabs,.seg,.brand,.bar,.row,.output{display:flex;align-items:center}header,.line,.bar,.row,.output{justify-content:space-between;gap:14px}
+header{padding-bottom:17px;border-bottom:1px solid #cdd7d6}.brand{gap:11px;font-weight:700;letter-spacing:.04em;font-size:14px}
+svg{color:#126452}small,.muted,p{color:#556a71;font-size:14px}p{margin:3px 0}small{font-size:12px}
+h1{font-size:clamp(27px,3vw,36px);margin:25px 0 17px;line-height:1.2;letter-spacing:-.03em}h2{font-size:18px;margin:0}h3{font-size:16px;margin:0 0 2px;font-weight:650}
+button,select,input,textarea{font:inherit;color:inherit;border-radius:7px;border:1px solid #cdd8d7;background:white;padding:9px 12px}
+button,select{cursor:pointer}button:hover,select:hover{border-color:#137b67}button:focus-visible,select:focus-visible,input:focus-visible,textarea:focus-visible{outline:3px solid #4baf9c;outline-offset:3px}
+.tabs{display:grid;grid-template-columns:repeat(4,1fr);gap:10px;margin:0 0 19px}
+.tabs button{font-size:16px;font-weight:600;text-align:left;padding:15px;display:flex;gap:12px;align-items:center}
+.tabs span,.n,.mono{font:500 13px ui-monospace,Menlo,monospace;letter-spacing:.03em;color:#61747c}
+button[aria-pressed=true]{background:#13373a;border-color:#13373a;color:white}.tabs button[aria-pressed=true] span{color:#8ee3bb}
+.grid{display:grid;grid-template-columns:minmax(0,1fr) 330px;align-items:start;gap:18px}.sheet,aside{background:#fff;border-radius:13px;border:1px solid #d7e0dd;overflow:hidden}
+.bar{padding:17px 22px 14px;flex-wrap:wrap}.seg{gap:3px;background:#edf2f1;border-radius:8px;padding:3px}.seg button{background:transparent;border:0;font-size:13px;color:#546c73;padding:6px 12px}
+.seg button[aria-pressed=true]{background:#fff;color:#115e4f;font-weight:650;box-shadow:0 1px 4px #192e3419}
+.tip{margin:0 22px 3px;background:#eef5f1;color:#20574a;font-size:14px;border-left:3px solid #308972;padding:10px 12px}
+.row{padding:16px 0;margin:0 22px;border-bottom:1px solid #e6ebea}.row:last-child{border:0}.n{align-self:flex-start;line-height:26px;color:#597979}.detail{flex:1}.detail p{line-height:1.52;font-size:13.5px}
+select{font-size:14px;min-width:92px;padding:8px 10px;color:#4a5d66}select[data-state=ok]{color:#11614c;background:#e9f6ee;border-color:#9dcfb8}
+select[data-state=bad]{color:#953223;background:#fff0ec;border-color:#ecb6a9}aside{padding:20px;position:sticky;top:12px}
+progress{display:block;width:100%;border:none;border-radius:5px;overflow:hidden;height:6px;margin:14px 0 8px;accent-color:#21836f;background:#e4ebe8}
+progress::-webkit-progress-bar{background:#e4ebe8}progress::-webkit-progress-value{background:#21836f}#state{font-size:16px;font-weight:650;margin-top:16px}
+#summary[data-kind=bad] #state{color:#aa3b2b}#summary[data-kind=ok] #state{color:#11614c}#next{font-size:13.5px}
+label{display:block;margin:14px 0 6px;font-weight:600;font-size:13.5px}input,textarea{width:100%;font-size:14px;display:block}textarea{resize:vertical;min-height:93px}
+#save{background:#146852;color:#fff;font-weight:600;width:100%;margin:15px 0 9px;padding:12px 10px;border:0}
+.output small{line-height:1.5}footer{margin-top:15px;color:#5a6e72;font-size:13px}
+@media(max-width:860px){.grid{grid-template-columns:1fr}aside{position:static}.tabs button{gap:7px;padding:13px 10px;font-size:15px}main{padding:18px 22px}}
+@media(max-width:570px){.tabs{grid-template-columns:repeat(2,1fr);gap:7px;margin-bottom:13px}.tabs button{font-size:15px;padding:12px}header{gap:6px}.brand{font-size:13px;gap:6px}header small{font-size:11px}main{padding:16px 12px}h1{margin:21px 0 15px}h2{font-size:16px}.bar{padding:14px;gap:10px}.row{margin:0 14px;gap:8px;align-items:flex-start;display:grid;grid-template-columns:21px 1fr auto}.tip{margin:0 14px}.detail{display:contents}.detail p{grid-column:2/4;margin:0}.detail h3{align-self:center;font-size:15px}.row select{grid-area:1/3;min-width:77px;padding:6px;font-size:14px}.n{line-height:35px}.seg button{padding:5px 9px}input,textarea{font-size:16px}}
+#grade{font-size:15px;color:#115e4f;background:#eef5f1;padding:9px 10px;border-radius:6px;margin-top:10px;font-weight:600}
+#unsaved{font-size:13px;color:#864316;margin:8px 0 0}#unsaved:empty{display:none}
+#alias:read-only{background:#f3f6f5}#aliasTools{display:flex;align-items:baseline;gap:10px}
+#aliasTools label{margin-right:auto}#aliasTools button{color:#17634f;border:none;background:transparent;font-size:13px;padding:5px 0;text-decoration:underline;text-underline-offset:4px}
+</style>
+</head>
+<body><main>
+<header><div class="brand"><svg width="29" height="29" viewBox="0 0 30 30" fill="none" stroke="currentColor" stroke-width="2"><rect x="2" y="2" width="26" height="10" rx="3"/><rect x="2" y="18" width="26" height="10" rx="3"/><path d="M7 7h3m-3 16h3M15 12v6m1-11h7m-7 16h7"/></svg>OpenWrt / VPS</div><small>离线填写 · 不连接设备</small></header>
+<h1>线路验收与交接</h1>
+<nav class="tabs" id="tasks" aria-label="本次任务"></nav>
+<div class="grid">
+<section class="sheet"><div class="bar"><h2 id="heading">现场检查</h2><div class="seg" id="goals" role="group" aria-label="业务用途"></div></div>
+<div class="tip" id="tip"></div><div id="rows"></div></section>
+<aside>
+<div id="summary" aria-live="polite"><div class="line"><h2>本次记录</h2><span class="mono" id="count"></span></div>
+<progress id="progress" aria-label="已通过项数" max="6" value="0"></progress>
+<small id="numbers"></small><div id="grade"></div><div id="state"></div><p id="next"></p></div>
+<div id="aliasTools"><label for="alias">线路代号</label><button id="rename" hidden>更正代号</button><button id="fresh">新建线路</button></div><input id="alias" autocomplete="off" maxlength="40" placeholder="例如 线路 A">
+<label for="notes">证据、下一步和负责人</label><textarea rows="4" id="notes" autocomplete="off" maxlength="1400" placeholder="记录时间、已测组、未测组、并发和时长、是否回退。请勿填写地址、密码或真实网络名称。"></textarea>
+<button type="button" id="save">导出交接单 ↓</button>
+<div class="output"><small>只导出当前记录。手机浏览器可能不弹离开提醒，请确认文件已保存。</small></div>
+<p id="unsaved" role="status"></p>
+</aside>
+</div>
+<footer>检查结果由现场人员填写。变更范围、任务或用途不同时，请分别记录。原始日志、配置和交接单请留在私有位置。</footer>
+</main>
+<script>
+'use strict';
+const $=id=>document.getElementById(id);
+const tasks=[
+ ['新增 VPS','先单独验证新节点。原管理电脑留在原网络，用另一台设备测试。','单独验证新节点','核实系统、服务管理方式与启动结果，再从测试电脑确认节点可访问目标应用。'],
+ ['原机换 IP','若旧地址已被回收，恢复旧配置也无法恢复服务。先确认备用线路。','核对实例与地址变更','通过可信控制台确认仍是同一实例，核实主机身份和新地址。若身份不符，先暂停并联系服务商。'],
+ ['更换整机','保留旧线路。用同一设备、相同目标和负载做对照，完成逐组复查后再决定是否退订旧机。','验证新旧线路','分别标记新旧节点，记录两边的实测结果。确认旧线或备线确实能接回业务。'],
+ ['故障排查','先保留现场。单台异常对比同组设备，多组异常先核对共用的宽带、路由器和节点。','复现并定位故障','记录故障时间和受影响组。按接入、路由器到上游、上游到目标、完整客户端路径逐段对照。']
+];
+const goals=['直播','日常业务'], labels={todo:'未测',ok:'通过',bad:'异常'};
+let task=0,goal=0;
+const states=new Map();
+function data(){
+ const key=task+'-'+goal;
+ if(!states.has(key)){
+  const d={items:Array(steps().length).fill('todo'),alias:'',notes:''};
+  d.saved=signature(d);
+  states.set(key,d);
+ }
+ return states.get(key);
+}
+function steps(){
+ return [
+ ['确认管理与恢复路径',task===3?'保留可用的管理连接。只做观察时记录当前状态，若要改动，先备份并确认恢复方式。':'确认独立管理连接和云控制台可用，已另存原配置，明确出错时如何恢复。'],
+ ['列出影响范围','核对 Wi-Fi 组和上游节点的对应关系，选一个不应受影响的对照组或原管理网络。'],
+ [tasks[task][2],tasks[task][3]],
+ ['从实际设备核对出口','核对无线加密，检查目标 Wi-Fi 下的取址、DNS、预期出口和应用。确认管理入口、对照组及适用的 IPv6 行为正常。'],
+ ['按实际负载复测','分别记录完整下载次数、持续上传每路结果和负载下的小请求。保留失败和未开始次数。'],
+ ...(goal===0 ? [
+  ['普通时段真机试播','在实际手机和平台按计划画质、并发数试播 20～30 分钟。记录掉帧、重连和其他组表现。'],
+  ['业务高峰时段复测','在目标业务高峰按同样条件再次试播 20～30 分钟。记录具体时段、并发数及互动延迟。']
+ ] : [['复现日常操作','在实际设备和应用中完成目标任务，并复查管理入口与对照组。仅覆盖日常业务。']])
+ ];
+}
+function draw(){
+ $('tasks').replaceChildren(); $('goals').replaceChildren();
+ for(const [id,names,index] of [['tasks',tasks.map(t=>t[0]),task],['goals',goals,goal]]){
+  names.forEach((name,i)=>{
+   const b=document.createElement('button');b.type='button';b.setAttribute('aria-pressed',String(i===index));
+   if(id==='tasks'){const s=document.createElement('span');s.textContent='0'+(i+1);b.append(s)}
+   b.append(name);b.onclick=()=>{if(id==='tasks')task=i;else goal=i;draw();$(id).children[i].focus({preventScroll:true})};$(id).append(b);
+  })
+ }
+ $('tip').textContent=tasks[task][1];$('rows').replaceChildren();$('alias').value=data().alias;$('notes').value=data().notes;
+ steps().forEach(([title,copy],i)=>{
+  const row=document.createElement('div');row.className='row';
+  row.innerHTML='<span class="n">0'+(i+1)+'</span><div class="detail"><h3>'+title+'</h3><p>'+copy+'</p></div>';
+  const s=document.createElement('select');s.setAttribute('aria-label',title);
+  for(const k in labels)s.add(new Option(labels[k],k));
+  s.value=s.dataset.state=data().items[i];
+  s.onchange=()=>{data().items[i]=s.dataset.state=s.value;update()};
+  row.append(s);$('rows').append(row);
+ });update();
+}
+function signature(d){return JSON.stringify([d.items,d.alias,d.notes])}
+function warnBeforeLeaving(event){
+ event.preventDefault();
+ event.returnValue=true;
+}
+function trackChanges(){
+ const dirty=[...states].filter(([,d])=>signature(d)!==d.saved);
+ if(dirty.length)window.addEventListener('beforeunload',warnBeforeLeaving);
+ else window.removeEventListener('beforeunload',warnBeforeLeaving);
+ $('unsaved').textContent=dirty.length?'尚未导出 · '+dirty.map(([key])=>{
+  const [t,g]=key.split('-');return tasks[t][0]+' / '+goals[g];
+ }).join('、'):'';
+}
+function grade(items){
+ // Only consecutive passes count. A later check cannot clear an earlier failure.
+ const limit=goal===0?4:2;
+ let level=0;
+ while(level<limit && items.slice(0,4+level).every(v=>v==='ok'))level++;
+ const passed=['L0 待核验','L1 基础连通','L2 性能通过','L3 真机试播通过','L4 高峰复测通过'][level];
+ if(level===limit)return passed+(goal===0?'':' · 仅日常业务');
+ const next=['基础连通','性能复测','真机试播','高峰复测'][level];
+ const blocked=items.slice(0,4+level).includes('bad');
+ return passed+' / L'+(level+1)+' '+(blocked?next+'异常':'待'+next);
+}
+function update(){
+ const d=data(), a=d.items, rows=steps(), total=a.length;
+ const count=a.filter(x=>x==='ok').length;
+ const failures=rows.filter((_,i)=>a[i]==='bad').map(row=>row[0]);
+ const pending=a.indexOf('todo');
+ const missing=!d.alias.trim()||!d.notes.trim();
+ $('count').textContent=count+' / '+total;
+ $('progress').max=total;$('progress').value=count;
+ $('numbers').textContent='通过 '+count+'　·　异常 '+failures.length+'　·　未测 '+(total-count-failures.length);
+ $('grade').textContent=grade(a);
+ const lock=!!d.alias.trim()&&(count+failures.length>0||!!d.notes.trim());
+ if(document.activeElement!==$('alias'))$('alias').readOnly=lock;
+ $('rename').hidden=!$('alias').readOnly;
+ $('save').textContent=missing?'导出交接草稿 ↓':'导出交接单 ↓';
+ $('summary').dataset.kind=failures.length?'bad':count===total&&!missing?'ok':'todo';
+ if(failures.length){
+  $('state').textContent='暂停扩大范围';
+  $('next').textContent='异常项 · '+failures.join('、')+'。先保留现场。若改动影响业务，按已验证的路径恢复并复查。';
+ }else if(pending>=0){
+  $('state').textContent='下一步 · '+rows[pending][0];$('next').textContent=rows[pending][1];
+ }else{
+  $('state').textContent=missing?'待补交接信息':'本次检查已勾选通过';
+  $('next').textContent=missing?'请补齐线路代号、已测组、未测组、实测时间和保留或回退决定。':'仅限本次'+goals[goal]+'及已测范围。未测组仍需各自复查。';
+ }
+ trackChanges();
+}
+for(const k of ['alias','notes'])$(k).oninput=()=>{data()[k]=$(k).value;update()};
+$('alias').onblur=update;
+$('rename').onclick=()=>{
+ if(!confirm('仅更正同一线路的代号，原勾选和证据会保留。切换线路请取消并选择“新建线路”。确认更正吗？'))return;
+ $('alias').readOnly=false;$('alias').focus();$('alias').select();
+};
+$('fresh').onclick=()=>{
+ const d=data();
+ if((d.alias||d.notes||d.items.some(x=>x!=='todo'))&&!confirm('新建线路将清空当前任务和用途的这份记录。需要保留时请先取消并导出。确认新建吗？'))return;
+ states.delete(task+'-'+goal);draw();$('alias').focus();
+};
+function plain(v){
+ // Quote every line. Escape raw HTML, link syntax and Markdown block markers.
+ return v.trim().split(/\r\n?|\n/).map(line=>{
+  const safe=line.trimStart().replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;')
+   .replace(/[\\\x60*_{}\[\]()#~|!]/g,'\\$&').replace(/^([-+=])/,'\\$1')
+   .replace(/^(\d+)\./,'$1\\.').replace(/:\/\//g,'&#58;//');
+  return '> '+safe;
+ }).join('\n');
+}
+function localTime(date){
+ const pad=n=>String(n).padStart(2,'0');
+ const offset=-date.getTimezoneOffset(), minutes=Math.abs(offset);
+ return [date.getFullYear(),pad(date.getMonth()+1),pad(date.getDate())].join('-')+' '+
+  [date.getHours(),date.getMinutes(),date.getSeconds()].map(pad).join(':')+' '+
+  (offset<0?'-':'+')+pad(Math.floor(minutes/60))+':'+pad(minutes%60);
+}
+$('save').onclick=()=>{
+ const now=new Date(),d=data(),note=d.notes.trim()||'未填写，待补充证据';
+ const text=['# 线路交接单'+(!d.alias.trim()||!d.notes.trim()?'（草稿）':'')+' · '+tasks[task][0]+' · '+goals[goal],'','导出时间 '+localTime(now),'',
+ '线路代号','',plain(d.alias.trim()||'未填写'),'','## '+$('grade').textContent,'',$('state').textContent,'',$('numbers').textContent,'',$('next').textContent,'',
+ ...steps().map(([name],i)=>'- '+name+'　'+labels[d.items[i]]),'','## 证据、下一步和负责人','',plain(note),'',
+ '本记录为现场人工填写，仅限所列范围。无自动网络检测。请私下保存。',''].join('\n');
+ const url=URL.createObjectURL(new Blob([text],{type:'text/markdown;charset=utf-8'}));
+ const a=document.createElement('a');a.href=url;a.download='vps-handoff-'+now.toISOString().replace(/[:.]/g,'-')+'.md';document.body.append(a);a.click();a.remove();
+ d.saved=signature(d);trackChanges();
+ setTimeout(()=>URL.revokeObjectURL(url),30000);
+};
+draw();
+</script>
+</body></html>

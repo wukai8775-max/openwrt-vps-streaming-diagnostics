@@ -1,5 +1,6 @@
 # Live results and private configuration stay local.
 /results/
+vps-handoff-*.md
 /private/
 /backups/
 /config.local.*
