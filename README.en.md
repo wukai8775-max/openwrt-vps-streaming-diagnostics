@@ -10,6 +10,7 @@ Use this toolkit when Wi-Fi connects but pages fail to load, downloads stop half
 
 | What do you want to do? | Start here |
 |---|---|
+| Get AI help with setup, screenshots or troubleshooting | [Choose a prompt for your assistant (Chinese)](docs/ai/README.md) · [Shared agent instructions](AGENTS.md) |
 | Add a VPS, change an IP, replace a server or diagnose an outage | [Choose the right workflow (Chinese)](docs/runbooks/vps-workflow.md) |
 | Set up a network for livestreaming | [Follow the three practical lessons](#setup-and-livestream-validation) |
 | See what a report looks like, without installing anything | [Read a sample report](#read-a-sample-report) |

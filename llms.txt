@@ -1,0 +1,37 @@
+# OpenWrt × VPS 直播网络实战体系
+
+> 从一台电脑验证 VPS，到 OpenWrt 分组、并发直播验收和故障回退，按任务提供教材与离线诊断工具。
+
+## 先读
+
+- [AGENTS.md](AGENTS.md) 约定所有助手的六条现场协作规则。
+- [SECURITY.md](SECURITY.md) 说明哪些数据必须留在私有环境。
+- [AI 协作专区](docs/ai/README.md) 提供六套启动词和四句任务口令。
+- [Claude Code 入口](CLAUDE.md) 引用共享规则并约定答复格式。
+
+## 第 0 章与新手三关
+
+- [第 0 章](docs/concepts/README.md) 看懂四段链路与常见术语。
+- [第 1 关](docs/tutorials/01-computer.md) 在一台电脑验证候选 VPS。
+- [第 2 关](docs/tutorials/02-router.md) 对照 LuCI 截图检查一台设备的分流。
+- [第 3 关](docs/tutorials/03-live.md) 验证分组隔离、并发试播与高峰表现。
+
+## 四类现场任务
+
+- [新增 VPS](docs/runbooks/vps-workflow.md#新增-vps) 先确认已有服务，再单机试用。
+- [原机换 IP](docs/runbooks/vps-workflow.md#原机换-ip) 核对原实例身份和旧地址是否可用。
+- [更换整机](docs/runbooks/vps-workflow.md#换整台-vps) 保留旧线并同条件对比候选线路。
+- [已有线路故障](docs/runbooks/vps-workflow.md#已有线路故障) 按影响范围和对照组定位异常。
+
+## 诊断与验收
+
+- [测量指南](docs/runbooks/measurement-guide.md) 先确定测试方向、来源和预算。
+- [quick-check.py](tools/quick-check.py) 默认用合成数据演示报告。
+- [snapshot.sh](tools/snapshot.sh) 只读采集 Linux 或 OpenWrt 单次快照。
+- [sample.sh](tools/sample.sh) 在限定时段重复采样。
+- [probe.py](tools/probe.py) 检查 HTTPS 响应或通过 STUN 核对 UDP 出口。
+- [download-test.py](tools/download-test.py) 记录完整下载和失败次数。
+- [upload-test.py](tools/upload-test.py) 分别记录并发上传各路结果。
+- [summarize.py](tools/summarize.py) 离线汇总 JSONL 测量记录。
+- [L0–L4 等级表](docs/runbooks/vps-workflow.md#怎样判断验收等级) 只计连续通过的步骤。
+- [离线检查表](tools/vps-checklist.html) 下载后在本地填写并导出交接单。

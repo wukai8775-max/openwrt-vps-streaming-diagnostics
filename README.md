@@ -22,6 +22,7 @@
 
 | 任务 | 先做什么 |
 |---|---|
+| 让 AI 帮你配置、看图或排障 | [AI 协作专区（分模型提示词）](docs/ai/README.md) · Agent 自动读取 [AGENTS.md](AGENTS.md) |
 | [新增 VPS](docs/runbooks/vps-workflow.md#新增-vps) | 用电脑单独测试新服务器，确认出口和目标应用正常。 |
 | [原机换 IP](docs/runbooks/vps-workflow.md#原机换-ip) | 在云控制台核对原实例和新地址。旧地址已回收时，先确认备线可用。 |
 | [换整台 VPS](docs/runbooks/vps-workflow.md#换整台-vps) | 保留旧线路，用同一设备对比新旧线路，确认能切回旧线或备线。 |
